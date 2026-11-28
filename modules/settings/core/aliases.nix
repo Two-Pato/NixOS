@@ -1,6 +1,7 @@
 {
   flake.nixosModules.core-settings = { config, lib, pkgs, ... }: {
     environment.shellAliases = lib.mkMerge [
+      # All
       {
         # Useful stuff
         count-folder = "find . -mindepth 1 -maxdepth 1 -type d | wc -l";
@@ -13,8 +14,16 @@
         update = "nix flake update --flake /home/laurent/NixOS/";
       }
 
+      # Mihari
       (lib.mkIf (config.networking.hostName == "mihari") {
         manga-convert = "nix-shell -p python3 python3Packages.lxml --run 'python \"/home/laurent/Programs/Manga-Converter/converter.py\"' && exit";
+      })
+
+      # Miyo
+      (lib.mkIf (config.networking.hostName == "miyo") {
+        comfy-up = "systemctl is-active comfyui";
+        comfy-status = "systemctl status comfyui --no-pager";
+        comfy-logs = "journalctl -u comfyui -b -f";
       })
     ];
 

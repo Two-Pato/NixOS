@@ -7,6 +7,7 @@
       kaede-network
 
       core-settings
+      nixos-server
       nixos-server-kaede
 
       inputs.disko.nixosModules.disko

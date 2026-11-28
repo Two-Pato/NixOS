@@ -7,8 +7,8 @@
       miyo-network
 
       core-settings
-      cuda
       desktop-nvidia
+      nixos-server
       nixos-server-miyo
 
       inputs.disko.nixosModules.disko

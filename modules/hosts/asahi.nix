@@ -7,6 +7,7 @@
       asahi-network
 
       core-settings
+      nixos-server
       nixos-server-asahi
 
       inputs.disko.nixosModules.disko
