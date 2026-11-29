@@ -25,6 +25,7 @@
 
     environment.systemPackages = with pkgs; [
       curl
+      kitty.terminfo
       ncdu
       wget
     ];
