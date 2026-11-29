@@ -3,7 +3,7 @@
 pkgs.writeShellScriptBin "handbrake-watch" ''
   wait_stable() {
     local last=-1 now
-    while true; do
+    while [ -e "$1" ]; do
       now=$(stat -c %s "$1")
       if [ "$now" = "$last" ] && [ $(( $(date +%s) - $(stat -c %Y "$1") )) -gt 30 ]; then
         return 0
@@ -11,6 +11,7 @@ pkgs.writeShellScriptBin "handbrake-watch" ''
       last=$now
       sleep 30
     done
+    return 1
   }
 
   cleanup_dirs() {
@@ -22,12 +23,9 @@ pkgs.writeShellScriptBin "handbrake-watch" ''
     done
   }
 
-  encoded=()
-  failed=()
-
   while IFS= read -r -d "" f; do
     [ -e "$f" ] || continue
-    wait_stable "$f"
+    wait_stable "$f" || continue
 
     rel="''${f#"$IN_DIR"/}"
     reldir=$(dirname "$rel")
@@ -43,21 +41,13 @@ pkgs.writeShellScriptBin "handbrake-watch" ''
          --preset "$PRESET_NAME" \
          -i "$f" -o "$tmp" </dev/null; then
       mv "$tmp" "$target"
-      encoded+=("$rel")
+      mkdir -p "$DONE_DIR/$reldir"
+      mv "$f" "$DONE_DIR/$rel"
     else
       rm -f "$tmp"
       mkdir -p "$FAILED_DIR/$reldir"
       mv "$f" "$FAILED_DIR/$reldir/"
-      failed+=("$rel")
     fi
-  done < <(find "$IN_DIR" -type f -print0 | sort -z)
-
-  for rel in "''${encoded[@]}"; do
-    mkdir -p "$DONE_DIR/$(dirname "$rel")"
-    mv "$IN_DIR/$rel" "$DONE_DIR/$rel"
-  done
-
-  for rel in "''${encoded[@]}" "''${failed[@]}"; do
     cleanup_dirs "$rel"
-  done
+  done < <(find "$IN_DIR" -type f ! -name '.*' -print0 | sort -z)
 ''

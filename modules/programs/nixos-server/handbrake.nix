@@ -1,15 +1,10 @@
 {
   flake.nixosModules.nixos-server-kaede = { pkgs, ... }: {
-    environment.systemPackages = with pkgs; [
-      handbrake
-    ];
-
-    systemd.paths.handbrake-watch = {
-      wantedBy = [ "multi-user.target" ];
-      unitConfig.RequiresMountsFor = "/mnt/media";
-      pathConfig = {
-        DirectoryNotEmpty = "/mnt/media/Handbrake/in";
-        Unit = "handbrake-watch.service";
+    systemd.timers.handbrake-watch = {
+      wantedBy = [ "timers.target" ];
+      timerConfig = {
+        OnBootSec = "2min";
+        OnUnitInactiveSec = "30min";
       };
     };
 
@@ -31,16 +26,13 @@
         OUT_EXT = "mkv";
       };
 
-      unitConfig = {
-        RequiresMountsFor = "/mnt/media";
-        StartLimitIntervalSec = 0;
-      };
+      unitConfig.RequiresMountsFor = "/mnt/media";
 
       serviceConfig = {
         Type = "oneshot";
         User = "laurent";
         Group = "users";
-        ExecStart = "${pkgs.callPackage ../../../scripts/handbrake-watch.nix { }}/bin/handbrake-watch";
+        ExecStart = "${import ../../../scripts/handbrake-watch.nix { inherit pkgs; }}/bin/handbrake-watch";
         Nice = 19;
         IOSchedulingClass = "idle";
         TimeoutStartSec = "infinity";

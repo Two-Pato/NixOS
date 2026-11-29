@@ -94,7 +94,7 @@
             }
             {
               name = "ComfyUI";
-              url = "https://comfyui.nexuinque.de";
+              url = "https://comfyui.nexuinque.de/";
             }
             {
               name = "Stirling PDF";
