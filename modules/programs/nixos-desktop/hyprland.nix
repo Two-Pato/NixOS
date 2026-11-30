@@ -7,7 +7,7 @@
     };
   };
 
-  flake.homeModules.nixos-desktop = { lib, osConfig, pkgs, ... }: {
+  flake.homeModules.nixos-desktop = { config, lib, osConfig, pkgs, ... }: {
     wayland.windowManager.hyprland = {
       enable = true;
       systemd.enable = false;
@@ -266,7 +266,6 @@
               (lib.generators.mkLuaInline ''hl.dsp.exec_cmd("pkill -x .tv-wrapped || uwsm app -- kitty --class tv -e tv text")'')
             ];
           }
-
           {
             _args = [
               "SUPER + W"
@@ -384,13 +383,13 @@
           {
             _args = [
               "SUPER + Tab"
-              (lib.generators.mkLuaInline ''hl.dsp.focus({ workspace = "m+1" })'')
+              (config.lua.cycleWorkspace 1)
             ];
           }
           {
             _args = [
               "SUPER + SHIFT + Tab"
-              (lib.generators.mkLuaInline ''hl.dsp.focus({ workspace = "m-1" })'')
+              (config.lua.cycleWorkspace (-1))
             ];
           }
           {
@@ -402,13 +401,13 @@
           {
             _args = [
               "SUPER + mouse_down"
-              (lib.generators.mkLuaInline ''hl.dsp.focus({ workspace = "e+1" })'')
+              (config.lua.cycleWorkspace 1)
             ];
           }
           {
             _args = [
               "SUPER + mouse_up"
-              (lib.generators.mkLuaInline ''hl.dsp.focus({ workspace = "e-1" })'')
+              (config.lua.cycleWorkspace (-1))
             ];
           }
 

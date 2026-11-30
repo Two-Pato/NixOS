@@ -78,7 +78,7 @@
       base17-rgb = "222, 210, 231";   # Bright Magenta / Blue Chalk
 
       base00-rgba = "74, 77, 87, 1.0";      # Background / Tuna
-      base01-rgba = "97, 100, 114, 1.0;";   # Black / Comet
+      base01-rgba = "97, 100, 114, 1.0";    # Black / Comet
       base02-rgba = "120, 124, 140, 1.0";   # Bright Black / Storm Grey
       base03-rgba = "147, 150, 163, 1.0";   # Grey / Manatee
       base04-rgba = "174, 177, 186, 1.0";   # Light Grey / Mischka
@@ -92,7 +92,7 @@
       base0C-rgba = "107, 199, 222, 1.0";   # Cyan / Malibu
       base0D-rgba = "140, 188, 224, 1.0";   # Blue / Spray
       base0E-rgba = "198, 176, 214, 1.0";   # Magenta / Moon Raker
-      base0F-rgba = "160, 69, 105, 1.0;";   # Brown / Cadillac
+      base0F-rgba = "160, 69, 105, 1.0";    # Brown / Cadillac
       base10-rgba = "51, 53, 60, 1.0";      # Darker Black / Shark
       base11-rgba = "28, 29, 33, 1.0";      # Darkest Black / Black Russian
       base12-rgba = "246, 186, 203, 1.0";   # Bright Red / Cupid
