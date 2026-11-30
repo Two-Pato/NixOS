@@ -97,8 +97,8 @@
               url = "https://comfyui.nexuinque.de/";
             }
             {
-              name = "BentoPDF";
-              url = "https://bentopdf.nexuinque.de/";
+              name = "Stirling PDF";
+              url = "https://stirling.nexuinque.de/";
             }
             {
               name = "JLearn";
