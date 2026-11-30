@@ -31,7 +31,7 @@
       else
         target = ${if dir > 0 then "ids[1]" else "ids[#ids]"}
       end
-      hl.dispatch(hl.dsp.focus({ workspace = tostring(target) }))
+      hl.dispatch(hl.dsp.focus({ workspace = target }))
     end
   '';
 }

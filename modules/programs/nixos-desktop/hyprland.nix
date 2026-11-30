@@ -1,3 +1,4 @@
+{ config, ... }:
 {
   flake.nixosModules.desktop-settings = {
     programs.hyprland = {
@@ -7,7 +8,7 @@
     };
   };
 
-  flake.homeModules.nixos-desktop = { config, lib, osConfig, pkgs, ... }: {
+  flake.homeModules.nixos-desktop = { lib, osConfig, pkgs, ... }: {
     wayland.windowManager.hyprland = {
       enable = true;
       systemd.enable = false;
@@ -396,6 +397,12 @@
             _args = [
               "SUPER + CTRL + Tab"
               (lib.generators.mkLuaInline ''hl.dsp.focus({ workspace = "empty" })'')
+            ];
+          }
+          {
+            _args = [
+              "SUPER + ALT + Tab"
+              (lib.generators.mkLuaInline ''hl.dsp.focus({ window = "class:remote-viewer" })'')
             ];
           }
           {
