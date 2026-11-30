@@ -31,7 +31,7 @@ sudo nix --extra-experimental-features 'nix-command flakes' run \
   'github:nix-community/disko/latest' -- \
   --mode destroy,format,mount \
   --yes-wipe-all-disks \
-  --flake ~/NixOS#my-flake
+  --flake ~/NixOS#<host>
 ```
 
 Verify that everything is mounted under `/mnt`:<br>
@@ -98,11 +98,19 @@ sudo chown -R 1000:100 /mnt/persistent/home/laurent
 
 ### 7. Install
 
+For miyo (uses the CUDA binary cache):
+
 ```bash
-sudo nixos-install --flake ~/NixOS#my-flake --no-root-passwd
+sudo nixos-install --flake ~/NixOS#miyo --no-root-passwd \
+  --option extra-substituters https://cache.nixos-cuda.org \
+  --option extra-trusted-public-keys cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M=
 ```
 
-Reboot into the new system when it finishes.<br>
+For every other host:
+
+```bash
+sudo nixos-install --flake ~/NixOS#<host> --no-root-passwd
+```
 
 <br>
 
@@ -112,5 +120,5 @@ Apply changes from the flake directory:<br>
 
 ```bash
 cd ~/NixOS
-sudo nixos-rebuild switch --flake .#my-flake
+sudo nixos-rebuild switch --flake .#<host>
 ```

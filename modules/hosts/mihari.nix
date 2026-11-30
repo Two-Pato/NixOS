@@ -52,6 +52,7 @@
       typst
       unzip
       upscayl
+      virt-viewer
     ];
   };
 }

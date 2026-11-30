@@ -267,6 +267,15 @@
             ];
           }
 
+          {
+            _args = [
+              "SUPER + W"
+              (lib.generators.mkLuaInline ''
+                hl.dsp.exec_cmd([[sh -c 'f=$(grep -lm1 "^\[virt-viewer\]" -- ~/Downloads/* 2>/dev/null | head -n1); sed -i "s|^proxy=.*|proxy=http://10.0.20.11:3128|" "$f" && uwsm app -- remote-viewer "$f"']], { workspace = "name:" })
+              '')
+            ];
+          }
+
           # Special Keys
           {
             _args = [
@@ -572,6 +581,14 @@
             pin = true;
             size = "monitor_w*0.25 monitor_h*0.25";
             move = "monitor_w*0.75-25 monitor_h*0.75-25";
+          }
+
+          # Spice
+          {
+           match = {
+             class = "remote-viewer";
+           };
+           workspace = "name:";
           }
 
           # Steam

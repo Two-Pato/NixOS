@@ -5,7 +5,6 @@
 
       settings = {
         embed-metadata = true;
-        embed-thumbnail = true;
         merge-output-format = "mkv";
         no-playlist = true;
         output = "%(uploader)s/%(title)s [%(id)s].%(ext)s";

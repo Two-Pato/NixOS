@@ -18,6 +18,16 @@
         }
       '';
 
+      virtualHosts."bentopdf.nexuinque.de".extraConfig = ''
+        reverse_proxy http://10.0.20.22:3000
+        tls {
+          dns porkbun {
+            api_key {$APIKEY}
+            api_secret_key {$APISECRETKEY}
+          }
+        }
+      '';
+
       virtualHosts."comfyui.nexuinque.de".extraConfig = ''
         reverse_proxy http://10.0.20.23:8188
         tls {
@@ -54,16 +64,6 @@
             tls_insecure_skip_verify
           }
         }
-        tls {
-          dns porkbun {
-            api_key {$APIKEY}
-            api_secret_key {$APISECRETKEY}
-          }
-        }
-      '';
-
-      virtualHosts."stirling.nexuinque.de".extraConfig = ''
-        reverse_proxy http://10.0.20.22:8080
         tls {
           dns porkbun {
             api_key {$APIKEY}

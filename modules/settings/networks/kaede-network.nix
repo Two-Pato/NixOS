@@ -28,10 +28,8 @@
       enable = true;
 
       allowedTCPPorts = [
-        80
-        443
+        3000 # BentoPDF
         5000 # Kavita
-        8080 # Stirling
       ];
     };
   };

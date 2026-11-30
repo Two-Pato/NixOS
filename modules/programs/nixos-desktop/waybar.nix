@@ -126,7 +126,7 @@
 
       style = ''
         * {
-          font-family: JetBrains Mono Nerd Font;
+          font-family: JetBrainsMono Nerd Font Propo;
           border: none;
           border-radius: 0px;
         }
