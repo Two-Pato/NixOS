@@ -31,7 +31,6 @@
 
       # Miyo
       (lib.mkIf (config.networking.hostName == "miyo") {
-        comfy-export = "sudo cp -r --update=none /var/lib/comfyui/output/. /mnt/media/Comfyui/";
         comfy-logs = "journalctl -u comfyui -b -f";
         comfy-status = "systemctl status comfyui --no-pager";
         comfy-up = "systemctl is-active comfyui";

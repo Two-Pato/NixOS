@@ -2,7 +2,14 @@
   flake.nixosModules.nixos-server-miyo = { pkgs, ... }: {
     services.comfyui = {
       enable = true;
+
       package = pkgs.pkgsCuda.comfyui;
+
+      extraPackages = ps: with ps; [
+        comfyui-manager
+      ];
+
+      extraArgs = [ "--enable-manager" ];
       listen = [ "10.0.20.23" ];
     };
 
