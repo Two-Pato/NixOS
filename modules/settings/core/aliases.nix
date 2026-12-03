@@ -31,6 +31,7 @@
 
       # Miyo
       (lib.mkIf (config.networking.hostName == "miyo") {
+        comfy-clean = "sudo find /var/lib/comfyui/input /var/lib/comfyui/output -type f \\( -iname '*.jpg' -o -iname '*.png' \\) -delete";
         comfy-logs = "journalctl -u comfyui -b -f";
         comfy-status = "systemctl status comfyui --no-pager";
         comfy-up = "systemctl is-active comfyui";

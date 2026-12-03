@@ -101,10 +101,6 @@
               url = "https://stirling.nexuinque.de/";
             }
             {
-              name = "JLearn";
-              url = "https://jlearn.net/";
-            }
-            {
               name = "MyNixOS";
               url = "https://mynixos.com/";
             }
@@ -115,6 +111,23 @@
             {
               name = "SimpleLogin";
               url = "https://app.simplelogin.io/dashboard/";
+            }
+            {
+              name = "Media";
+              bookmarks = [
+                {
+                  name = "The Movie Database";
+                  url = "https://www.themoviedb.org/";
+                }
+                {
+                  name = "Civitai";
+                  url = "https://civitai.red/";
+                }
+                {
+                  name = "JLearn";
+                  url = "https://jlearn.net/";
+                }
+              ];
             }
           ]
           ++ lib.optionals (osConfig.networking.hostName == "mahiro") [
