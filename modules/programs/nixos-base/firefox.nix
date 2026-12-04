@@ -1,3 +1,7 @@
+{ config, ... }:
+let
+  inherit (config) bookmarks;
+in
 {
   flake.homeModules.nixos-base = { config, lib, osConfig, ... }: {
     programs.firefox = {
@@ -53,97 +57,8 @@
 
         bookmarks.force = true;
         bookmarks.settings =
-          [
-            {
-              name = "Google";
-              url = "https://www.google.com/";
-            }
-            {
-              name = "YouTube";
-              url = "https://www.youtube.com/";
-            }
-          ]
-          ++ lib.optionals (osConfig.networking.hostName == "mihari") [
-            {
-              name = "Claude";
-              url = "https://claude.ai/";
-            }
-            {
-              name = "GitHub";
-              url = "https://github.com/";
-            }
-            {
-              name = "Convert Case";
-              url = "https://convertcase.net/";
-            }
-            {
-              name = "Kavita";
-              url = "https://kavita.nexuinque.de/home/";
-            }
-            {
-              name = "Proxmox";
-              url = "https://proxmox.nexuinque.de/";
-            }
-            {
-              name = "Reddit";
-              url = "https://www.reddit.com/";
-            }
-            {
-              name = "Jellyfin";
-              url = "https://jellyfin.nexuinque.de/";
-            }
-            {
-              name = "ComfyUI";
-              url = "https://comfyui.nexuinque.de/";
-            }
-            {
-              name = "Stirling PDF";
-              url = "https://stirling.nexuinque.de/";
-            }
-            {
-              name = "MyNixOS";
-              url = "https://mynixos.com/";
-            }
-            {
-              name = "Proton Mail";
-              url = "https://account.proton.me/mail/";
-            }
-            {
-              name = "SimpleLogin";
-              url = "https://app.simplelogin.io/dashboard/";
-            }
-            {
-              name = "Media";
-              bookmarks = [
-                {
-                  name = "The Movie Database";
-                  url = "https://www.themoviedb.org/";
-                }
-                {
-                  name = "Civitai";
-                  url = "https://civitai.red/";
-                }
-                {
-                  name = "JLearn";
-                  url = "https://jlearn.net/";
-                }
-              ];
-            }
-          ]
-          ++ lib.optionals (osConfig.networking.hostName == "mahiro") [
-            {
-              name = "ProtonDB";
-              url = "https://www.protondb.com/";
-            }
-            {
-              name = "SteamGridDB";
-              url = "https://www.steamgriddb.com/";
-            }
-            {
-              name = "Visual Novel Database";
-              url = "https://vndb.org/";
-            }
-          ];
+          bookmarks.common
+          ++ (bookmarks.${osConfig.networking.hostName} or [ ]);
 
         settings = {
           # Fonts and zoom
