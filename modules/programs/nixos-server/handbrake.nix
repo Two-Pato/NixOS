@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.nixos-server-kaede = { pkgs, ... }: {
+  flake.nixosModules.nixos-server-kaede = { pkgs, lib, ... }: {
     systemd.timers.handbrake-watch = {
       wantedBy = [ "timers.target" ];
       timerConfig = {
@@ -10,11 +10,6 @@
 
     systemd.services.handbrake-watch = {
       description = "Encode videos from /mnt/media/Handbrake/in with HandBrake";
-      path = with pkgs; [
-        handbrake
-        coreutils
-        findutils
-      ];
 
       environment = {
         IN_DIR = "/mnt/media/Handbrake/in";
@@ -32,7 +27,7 @@
         Type = "oneshot";
         User = "laurent";
         Group = "users";
-        ExecStart = "${import ../../../scripts/handbrake-watch.nix { inherit pkgs; }}/bin/handbrake-watch";
+        ExecStart = lib.getExe (import ../../../scripts/handbrake-watch.nix { inherit pkgs; });
         Nice = 19;
         IOSchedulingClass = "idle";
         TimeoutStartSec = "infinity";

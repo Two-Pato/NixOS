@@ -38,11 +38,10 @@
       })
     ];
 
-    environment.systemPackages = with pkgs; [
-      (import ../../../scripts/magick-cut.nix { inherit pkgs; })
-      (import ../../../scripts/magick-fix.nix { inherit pkgs; })
-      (import ../../../scripts/magick-merge.nix { inherit pkgs; })
-      (import ../../../scripts/mkv-convert.nix { inherit pkgs; })
+    environment.systemPackages = lib.mkIf (config.networking.hostName == "mihari") [
+      (pkgs.callPackage ../../../scripts/magick-fix.nix { })
+      (pkgs.callPackage ../../../scripts/mkv-convert.nix { })
+      (pkgs.callPackage ../../../scripts/mkv-trackpicker.nix { })
     ];
   };
 
