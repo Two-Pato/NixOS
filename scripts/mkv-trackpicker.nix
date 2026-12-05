@@ -67,14 +67,24 @@ pkgs.writeShellApplication {
     }
 
     show_tracks() { # json
-      jq -r '.tracks[] | [
+      local out
+      out="$(jq -r '
+        (["ID", "Type", "Lang", "Codec", "Name", "Default"] | @tsv),
+        (.tracks[] | [
           .id,
           .type,
           (.properties.language // "und"),
           .codec,
           (.properties.track_name | if . == null or . == "" then "-" else . end),
           (if .properties.default_track then "default" else "-" end)
-        ] | @tsv' <<<"$1" | column -t -s $'\t' | sed 's/^/  /'
+        ] | @tsv)' <<<"$1" | column -t -s $'\t' | sed 's/^/  /')"
+
+      if [ -t 1 ]; then
+        printf '\033[1m%s\033[0m\n' "$(sed -n 1p <<<"$out")"
+        sed 1d <<<"$out"
+      else
+        echo "$out"
+      fi
     }
 
     # resolve TYPE SPEC JSON -> fills RESOLVED (array of track IDs, may be empty)
@@ -194,15 +204,23 @@ pkgs.writeShellApplication {
       remaining=$(( total - i - 1 ))
 
       echo
-      echo "=== $base ($((i + 1))/$total) ==="
+      if [ -t 1 ]; then
+        printf '\033[1m%s (%d/%d)\033[0m\n' "$base" "$((i + 1))" "$total"
+      else
+        printf '%s (%d/%d)\n' "$base" "$((i + 1))" "$total"
+      fi
 
       if [ -e "$outdir/$base" ] && [ "$force" -eq 0 ]; then
         echo "-> $outdir/$base already exists, skipping (use -f to overwrite)."
         continue
       fi
 
-      if ! json="$(mkvmerge --ui-language en -J "$f")"; then
-        echo "!! could not read $base, skipping."
+      # mkvmerge -J exits 1 on warnings but still prints valid JSON
+      rc=0
+      json="$(mkvmerge -J "$f")" || rc=$?
+      if [ "$rc" -ge 2 ] || ! jq -e . >/dev/null 2>&1 <<<"$json"; then
+        echo "!! could not read $base (exit $rc):"
+        echo "$json" | head -5 | sed 's/^/   /'
         continue
       fi
 
@@ -234,19 +252,19 @@ pkgs.writeShellApplication {
         sub_spec=""
 
         if [ "$n_audio" -gt 1 ]; then
-          ask audio "Audio to keep (IDs or langs, e.g. 1,2 / jpn; Enter = all; none = remove all): " "$json"
+          ask audio "Audio to keep (ID): " "$json"
           audio_spec="$SPEC"
         fi
         if [ "$n_sub" -ge 1 ]; then
-          ask subtitles "Subtitles to keep (IDs or langs, e.g. 3 / eng,ger; Enter = all; none = remove all): " "$json"
+          ask subtitles "Subtitles to keep (ID): " "$json"
           sub_spec="$SPEC"
         fi
 
         make_args "$json"
 
         if [ "$remaining" -gt 0 ]; then
-          read -r -p "Apply these choices to the remaining $remaining file(s)? [y/N]: " yn
-          if [[ "$yn" =~ ^[Yy]$ ]]; then
+          read -r -p "Apply to the remaining $remaining file(s)? [Y/n]: " yn
+          if [[ -z "$yn" || "$yn" =~ ^[Yy]$ ]]; then
             apply_all=1
             saved_sig="$sig"
           fi
@@ -254,7 +272,7 @@ pkgs.writeShellApplication {
       fi
 
       tmp="$outdir/$base.partial"
-      cmd=(mkvmerge --ui-language en -o "$tmp" "''${args[@]}" "$f")
+      cmd=(mkvmerge -o "$tmp" "''${args[@]}" "$f")
 
       if [ "$dry_run" -eq 1 ]; then
         printf 'DRY RUN: '; printf '%q ' "''${cmd[@]}"; echo

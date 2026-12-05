@@ -4,11 +4,10 @@
       enable = true;
 
       settings = {
-        embed-metadata = true;
         merge-output-format = "mkv";
         no-playlist = true;
-        output = "%(uploader)s/%(title)s [%(id)s].%(ext)s";
-        paths = "${config.home.homeDirectory}/Downloads";
+        output = "\"%(uploader)s/%(title)s [%(id)s].%(ext)s\"";
+        paths = "\"${config.home.homeDirectory}/Downloads\"";
       };
     };
   };
