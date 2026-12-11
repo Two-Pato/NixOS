@@ -28,6 +28,7 @@
       (lib.mkIf (config.networking.hostName == "mihari") {
         manga-convert = "nix-shell -p python3 python3Packages.lxml --run 'python \"/home/laurent/Programs/Manga-Converter/converter.py\"' && exit";
         manga-download = "nix-shell -p python3 python3Packages.requests python3Packages.beautifulsoup4 python3Packages.textual python3Packages.pillow --run 'python \"/home/laurent/Programs/Manga-Downloader/tui.py\"' && exit";
+        manga-view = "nix-shell -p python3 python3Packages.textual python3Packages.textual-image python3Packages.pillow --run 'python \"/home/laurent/Programs/Manga-Viewer/manga-viewer.py\" \"$PWD\"' && exit";
       })
 
       # Miyo
