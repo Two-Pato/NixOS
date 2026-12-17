@@ -85,6 +85,10 @@
               url = "https://www.themoviedb.org/";
             }
             {
+              name = "Mangadex";
+              url = "https://mangadex.org/";
+            }
+            {
               name = "Civitai";
               url = "https://civitai.red/";
             }
