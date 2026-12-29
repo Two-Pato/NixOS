@@ -30,9 +30,15 @@
         # Gui
         theme = {
           enable = true;
-          name = "github";
-          style = "light";
-          transparent = true;
+          default = "github";
+
+          themes.github = {
+            enable = true;
+            setupOpts = {
+              style = "light";
+              transparent = true;
+            };
+          };
         };
 
         visuals = {
