@@ -19,6 +19,10 @@
         __GLX_VENDOR_LIBRARY_NAME = "nvidia";
         LIBVA_DRIVER_NAME = "nvidia";
       })
+
+      (lib.mkIf (config.networking.hostName == "mihari") {
+        VK_LOADER_DRIVERS_SELECT = "*radeon*";
+      })
     ];
   };
 }

@@ -19,6 +19,7 @@
       "org/gnome/gthumb/viewers/images" = {
         scroll-action = "change-file";
         transparency = "checkered";
+        zoom-type = "maximize-if-larger";
       };
     };
 
